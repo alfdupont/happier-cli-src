@@ -7,7 +7,7 @@ with such a notification, and stored them in its session history. Resuming that 
 replayed them: 438,153 queued writes of about 37.5 KB each, draining at 18 per second, which
 the relay then fanned out to every connected client for hours.
 
-This patch ports the fork's fix to the bundled CLI 0.2.20 package:
+This patch ports the fork's fix to the bundled CLI 0.2.22 package:
 - The two mode handlers return the metadata unchanged when the provider repeats the
   published modes.
 - A runtime publication that would not change the current metadata is not queued.
@@ -18,13 +18,13 @@ This patch ports the fork's fix to the bundled CLI 0.2.20 package:
 
 Apply from the extracted release root with patch -p1 --fuzz=0, after
 copilot-per-model-reasoning-effort.patch and session-mode-override-retry-backoff.patch.
-The content-addressed chunk names and hunks are specific to cli-v0.2.20.
+The content-addressed chunk names and hunks are specific to cli-v0.2.22.
 
 Adapted from the fork's apps/cli/src/agent/acp/runtime/createAcpRuntime.ts and
 apps/cli/src/api/session/sessionWritesBestEffort.ts.
 
---- a/package-dist/api-C6NpPUiK.mjs
-+++ b/package-dist/api-C6NpPUiK.mjs
+--- a/package-dist/api-yIue4ZfX.mjs
++++ b/package-dist/api-yIue4ZfX.mjs
 @@ -73202,11 +73202,12 @@
  function updateMetadataBestEffort(session, updater, logPrefix, reason) {
    try {
@@ -39,8 +39,8 @@ apps/cli/src/api/session/sessionWritesBestEffort.ts.
    }
  }
  
---- a/package-dist/createAcpRuntime-DKq1SnV2.mjs
-+++ b/package-dist/createAcpRuntime-DKq1SnV2.mjs
+--- a/package-dist/createAcpRuntime-CJlGw7fc.mjs
++++ b/package-dist/createAcpRuntime-CJlGw7fc.mjs
 @@ -793,6 +793,7 @@
    let stopObservingProviderTurnEvents = null;
    let sessionId = null;

@@ -1,13 +1,13 @@
-Backport Copilot per-model reasoning effort discovery to the bundled CLI 0.2.20 package.
+Backport Copilot per-model reasoning effort discovery to the bundled CLI 0.2.22 package.
 
 The released probe observes model-scoped ACP options only for the session's current model. The fork's canonical probe and Copilot catalog mark this provider as per-model; this patch adapts those behaviors to the compiled release chunks so the model picker sees each observed Copilot model's valid effort choices.
 
-Apply from the extracted release root with patch -p1 --fuzz=0. The content-addressed chunk names and hunks are specific to cli-v0.2.20.
+Apply from the extracted release root with patch -p1 --fuzz=0. The content-addressed chunk names and hunks are specific to cli-v0.2.22.
 
 Adapted from the fork's apps/cli/src/capabilities/probes/agentModelsProbe.ts and packages/agents/src/models.ts.
 
---- a/package-dist/api-C6NpPUiK.mjs
-+++ b/package-dist/api-C6NpPUiK.mjs
+--- a/package-dist/api-yIue4ZfX.mjs
++++ b/package-dist/api-yIue4ZfX.mjs
 @@ -73602,34 +73602,139 @@
    const observedOptions = configOptions.filter((option) => option !== selector && isAcpModelScopedConfigOption(option)).map(normalizeProbeModelOption).filter((option) => option !== null);
    return applyObservedAcpModelOptions(models, observedModelId, observedOptions);
@@ -176,8 +176,8 @@ Adapted from the fork's apps/cli/src/capabilities/probes/agentModelsProbe.ts and
        if (!models) {
          return failedResult();
        }
---- a/package-dist/withMcpTimeout-B6xGJAfL.mjs
-+++ b/package-dist/withMcpTimeout-B6xGJAfL.mjs
+--- a/package-dist/withMcpTimeout-D-UQ5RdR.mjs
++++ b/package-dist/withMcpTimeout-D-UQ5RdR.mjs
 @@ -2233,6 +2233,7 @@
      supportsSelection: true,
      nonAcpApplyScope: "next_prompt",

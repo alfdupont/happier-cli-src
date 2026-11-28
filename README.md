@@ -34,7 +34,7 @@ This private fork patches the release tree in `prepare()` before installing it:
   session that went through the retry loop above replays hundreds of thousands
   of notifications and floods the relay for hours. It must be applied last.
 
-The patches edit bundled `package-dist` chunks whose file names are content hashes, so they currently apply to 0.2.20. When bumping `pkgver`, port them to the new chunks or drop them once upstream ships the fixes. `--fuzz=0` makes the build fail instead of patching the wrong code.
+The patches edit bundled `package-dist` chunks whose file names are content hashes, so they currently apply to 0.2.22. When bumping `pkgver`, port them to the new chunks or drop them once upstream ships the fixes. `--fuzz=0` makes the build fail instead of patching the wrong code.
 
 After installing, restart the daemon so it loads the patched code:
 

@@ -6,19 +6,19 @@ every attempt. The released synchronizer keeps the override pending and retries 
 metadata sync with no delay, so an idle session retries it about ten times per second and
 saturates the link with session sync traffic (see BUG-session-mode-override-retry-loop.md).
 
-This patch ports the fork's fix to the bundled CLI 0.2.20 package:
+This patch ports the fork's fix to the bundled CLI 0.2.22 package:
 - A definitive provider rejection settles the override, is logged once, and is cleared from
   session metadata so later starts do not replay it, as the model override synchronizer does.
 - Other failures keep one immediate retry, then back off exponentially from 1 s to 60 s.
 - A newer override is applied at once, regardless of the backoff.
 
 Apply from the extracted release root with patch -p1 --fuzz=0. The content-addressed chunk
-name and hunks are specific to cli-v0.2.20.
+name and hunks are specific to cli-v0.2.22.
 
 Adapted from the fork's apps/cli/src/agent/runtime/sessionModeOverrideSync.ts.
 
---- a/package-dist/createAcpRuntime-DKq1SnV2.mjs
-+++ b/package-dist/createAcpRuntime-DKq1SnV2.mjs
+--- a/package-dist/createAcpRuntime-CJlGw7fc.mjs
++++ b/package-dist/createAcpRuntime-CJlGw7fc.mjs
 @@ -63,23 +63,55 @@
    });
  }

@@ -1,7 +1,7 @@
 # Maintainer: zhaole_lv
 pkgname=happier-cli
-pkgver=0.2.20
-pkgrel=3
+pkgver=0.2.22
+pkgrel=1
 pkgdesc="Open-source companion for AI coding agents (Claude Code, Codex, OpenCode, etc.)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/happier-dev/happier"
@@ -26,16 +26,16 @@ source=(
     'acp-mode-metadata-write-storm.patch'
 )
 sha256sums=(
-    '8ae18a890afea27cc95e347efd6ba7a5185db83fbc9b14db5149b598d87c547c'
-    'e765f38d5a9609786482c2c111d522d004937a20e418d7b712b988bbb560d385'
-    '220ba34e6b506597b760abee724b289125865a34aca80d467d478edc8c06bee1'
+    '5e26d270d2af4c81ca4604f1a314858c8541ef416e0579e2f1b8ee660c42e5a0'
+    '6c3c2935aee5526986a0ae939fe907ac6da1b8942ef34f988dbf9507548420ec'
+    '4ed2de3f614d3142ad62c3b401e0321a44414bc5012a11e3f739766de923b422'
 )
 source_x86_64=(
     "${_base}/happier-v${pkgver}-linux-x64.tar.gz"
     "https://raw.githubusercontent.com/happier-dev/happier/cli-v${pkgver}/LICENCE"
 )
 sha256sums_x86_64=(
-    'cac890b90e53309afd5178332017b195071cf1e3dd373ac5d8524c2bb2c74b60'
+    '38eee801bd6d332ed996c0f11db14d949dac075dffe1cd4d1483f31b07b0f515'
     'e251d0448ef3ce023c20ebac9b90a7d8642b1434825838247d6e457668eb3e00'
 )
 source_aarch64=(
@@ -43,7 +43,7 @@ source_aarch64=(
     "https://raw.githubusercontent.com/happier-dev/happier/cli-v${pkgver}/LICENCE"
 )
 sha256sums_aarch64=(
-    'b0f8afe3b6941f0e11a240b59fc15721da726ac16aad8f122c9a64515982f188'
+    '08288dbecfaf00c1ff234c3ffb56a98d5a13ae8ffd06ecf9b8bcc6b449e846b9'
     'e251d0448ef3ce023c20ebac9b90a7d8642b1434825838247d6e457668eb3e00'
 )
 
